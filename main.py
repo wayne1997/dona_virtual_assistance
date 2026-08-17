@@ -1,5 +1,4 @@
 import sounddevice as micro
-import soundfile as audio_file
 import whisper
 import ollama
 import numpy as np
