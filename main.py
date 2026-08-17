@@ -1,4 +1,5 @@
 import sounddevice as micro
+import soundfile as sf
 import whisper
 import ollama
 import numpy as np
@@ -8,7 +9,7 @@ import time
 AUDIO_FILE = 'recording.wav'
 SAMPLING_RATE = 16_000 #Voice frequency
 DURATION = 5    
-OLLAMA_MODEL = 'phi3:mini'
+OLLAMA_MODEL = 'mistral'
 
 #Load Model Whisper
 
@@ -19,10 +20,6 @@ ws_model = whisper.load_model('base')
 def transcript_voice():
     print(f'¡Grabando! Procura hablar en este momento por un tiempo {DURATION}')
 
-    audio_data = micro.rec(int(DURATION * SAMPLING_RATE), samplerate=SAMPLING_RATE, channels=1, dtype='float32')
-    micro.wait()
-
-
     with micro.InputStream(samplerate=SAMPLING_RATE, channels=1, dtype='float32') as stream:
         total_frames = int(SAMPLING_RATE * DURATION)
         audio_data, overflowed = stream.read(total_frames)
@@ -31,10 +28,14 @@ def transcript_voice():
 
 
     audio_data = np.squeeze(audio_data)
+
+    sf.write(AUDIO_FILE, audio_data, SAMPLING_RATE)
     start = time.time()
     result = ws_model.transcribe(AUDIO_FILE, language='es')
     result_text= result['text'].strip()
     end = time.time()
+
+    
 
     print(f'¡Texto detectado! {start - end: .2f} segundos:')
     print(f'Contenido de la grabación: {result['text'].strip()}')

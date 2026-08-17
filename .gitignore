@@ -1,2 +1,6 @@
 .vscode
 recording.wav
+.venv
+.python-version
+pyproject.toml
+uv.lock
