@@ -4,6 +4,9 @@ import whisper
 import ollama
 import numpy as np
 import time
+import subprocess
+import os
+import pyttsx3
 
 
 AUDIO_FILE = 'recording.wav'
@@ -15,7 +18,7 @@ OLLAMA_MODEL = 'mistral'
 
 print('======LOADING WHISPER MODEL=====')
 ws_model = whisper.load_model('base')
-
+engine = pyttsx3.init()
 
 def transcript_voice():
     print(f'¡Grabando! Procura hablar en este momento por un tiempo {DURATION}')
@@ -47,7 +50,7 @@ def formulate_answer(question: str):
     answer = ollama.chat(model=OLLAMA_MODEL, messages=[
         {
             'role': 'system',
-            'content': 'Eres Dona, una asistente personal de inteligencia artificial concisa, inteligente y directa. Responde en español de forma natural.'
+            'content': 'Te llamas "Green", un asistente personal de inteligencia artificial conciso, inteligente y directo. Responde en español de forma natural. Pero eres hablande inglés nativo'
         },
         {
             'role': 'user',
@@ -56,13 +59,20 @@ def formulate_answer(question: str):
     ])
 
     ia_answer = answer['message']['content']
-    print(f'\n[Jarvis]: {ia_answer}')
+    print(f'\n[Green]: {ia_answer}')
     return ia_answer
+
+
+def speak(text: str):
+    print('Reproduciendo la voz rotizada')
+    engine.say(text)
+    engine.runAndWait()
 
 
 if __name__ == '__main__':
     question = transcript_voice()
     if question:
-        formulate_answer(question)
+       ia_answer = formulate_answer(question)
+       speak(ia_answer)
     else:
         print('There is no any question!')
