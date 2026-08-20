@@ -4,3 +4,17 @@ recording.wav
 .python-version
 pyproject.toml
 uv.lock
+
+__pycache__/
+*.py[cod]
+*$py.class
+ENV/
+env/
+.uv/
+.uv_cache/
+
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+.env
